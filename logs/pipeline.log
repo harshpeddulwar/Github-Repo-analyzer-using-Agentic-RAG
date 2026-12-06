@@ -204,3 +204,493 @@
 [2026-10-21 15:27:44] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 5/5: Verify] LLM fact-check passed.
 [2026-10-21 15:27:44] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 5/5: Verify] All citations and claims verified successfully.
 [2026-10-21 15:27:44] [INFO   ] [rag_pipeline.orchestrator] [RAG] Pipeline finished successfully for query: 'what type oof agents are used in this project?'
+[2026-10-29 19:29:33] [WARNING] [rag_pipeline.fastapi_server] Vector DB count failed: Unexpected Response: 404 (Not Found)
+Raw response content:
+b'{"status":{"error":"Not found: Collection `rag_repo_collection` doesn\'t exist!"},"time":0.000024348}'
+[2026-10-29 19:30:10] [WARNING] [rag_pipeline.fastapi_server] Vector DB count failed: Unexpected Response: 404 (Not Found)
+Raw response content:
+b'{"status":{"error":"Not found: Collection `rag_repo_collection` doesn\'t exist!"},"time":4.79e-6}'
+[2026-10-29 19:30:35] [WARNING] [rag_pipeline.fastapi_server] Vector DB count failed: Unexpected Response: 404 (Not Found)
+Raw response content:
+b'{"status":{"error":"Not found: Collection `rag_repo_collection` doesn\'t exist!"},"time":2.665e-6}'
+[2026-10-29 19:30:56] [INFO   ] [rag_pipeline.fastapi_server] Starting ingestion for: https://github.com/harshpeddulwar/mini_ai_assistant (reindex=True)
+[2026-10-29 19:30:56] [INFO   ] [rag_pipeline.cloning] [INGESTION - STEP 1/4] Resolving repository from URL: https://github.com/harshpeddulwar/mini_ai_assistant
+[2026-10-29 19:30:56] [INFO   ] [rag_pipeline.cloning] [INGESTION - STEP 1/4] Cloning 'https://github.com/harshpeddulwar/mini_ai_assistant' into 'repos\mini_ai_assistant'...
+[2026-10-29 19:30:57] [INFO   ] [rag_pipeline.cloning] [INGESTION - STEP 1/4] Repository cloned successfully: repos\mini_ai_assistant
+[2026-10-29 19:30:57] [INFO   ] [rag_pipeline.embedding] [INGESTION - STEP 3/4] Loading embedding model 'jinaai/jina-embeddings-v2-base-code' on device: cuda
+[2026-10-29 19:31:08] [INFO   ] [rag_pipeline.vectordb] [INGESTION - STEP 4/4] Creating Qdrant collection 'rag_repo_collection' (dim=768, distance=Cosine)
+[2026-10-29 19:31:08] [INFO   ] [rag_pipeline.fastapi_server] Parsing AST chunks for repos\mini_ai_assistant ...
+[2026-10-29 19:31:08] [INFO   ] [rag_pipeline.parsing] [INGESTION - STEP 2/4] Parsing and chunking repository at: repos\mini_ai_assistant
+[2026-10-29 19:31:08] [INFO   ] [rag_pipeline.parsing] [INGESTION - STEP 2/4] Found 3 candidate files to parse.
+[2026-10-29 19:31:08] [INFO   ] [rag_pipeline.parsing] [INGESTION - STEP 2/4] AST Chunking complete: 8 total chunks extracted across 3 files (doc_chunk: 2, function: 4, general: 2)
+[2026-10-29 19:31:08] [INFO   ] [rag_pipeline.fastapi_server] Generating embeddings for 8 chunks ...
+[2026-10-29 19:31:08] [INFO   ] [rag_pipeline.embedding] [INGESTION - STEP 3/4] Generating embeddings for 8 chunks (batch size: 2, repo_id: mini_ai_assistant)...
+[2026-10-29 19:31:09] [INFO   ] [rag_pipeline.embedding] [INGESTION - STEP 3/4] Embedded 2/8 chunks (25.0%)
+[2026-10-29 19:31:09] [INFO   ] [rag_pipeline.embedding] [INGESTION - STEP 3/4] Embedded 4/8 chunks (50.0%)
+[2026-10-29 19:31:09] [INFO   ] [rag_pipeline.embedding] [INGESTION - STEP 3/4] Embedded 6/8 chunks (75.0%)
+[2026-10-29 19:31:09] [INFO   ] [rag_pipeline.embedding] [INGESTION - STEP 3/4] Embedded 8/8 chunks (100.0%)
+[2026-10-29 19:31:09] [INFO   ] [rag_pipeline.embedding] [INGESTION - STEP 3/4] Embedding complete: 8/8 chunks successfully enriched.
+[2026-10-29 19:31:09] [INFO   ] [rag_pipeline.fastapi_server] Upserting 8 points into Qdrant ...
+[2026-10-29 19:31:09] [INFO   ] [rag_pipeline.vectordb] [INGESTION - STEP 4/4] Upserting 8 points into Qdrant collection 'rag_repo_collection' (batch size: 256)...
+[2026-10-29 19:31:09] [INFO   ] [rag_pipeline.vectordb] [INGESTION - STEP 4/4] Upserted 8/8 points into Qdrant
+[2026-10-29 19:31:09] [INFO   ] [rag_pipeline.vectordb] [INGESTION - STEP 4/4] Done. 8 points successfully stored in 'rag_repo_collection'
+[2026-10-29 19:31:09] [INFO   ] [rag_pipeline.vectordb] [INGESTION - STEP 4/4] No stale points to remove for repo 'mini_ai_assistant'
+[2026-10-29 19:31:09] [INFO   ] [rag_pipeline.fastapi_server] Indexed 8 chunks for mini_ai_assistant (0 stale removed)
+[2026-10-29 19:31:49] [INFO   ] [rag_pipeline.fastapi_server] Agentic RAG query: What llm does it use and where?
+[2026-10-29 19:31:49] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 1/5: Plan] Received user query: 'What llm does it use and where?'
+[2026-10-29 19:31:50] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 1/5: Plan] Classified intent='lookup', standalone_q='What LLM does the code repository use and where is it located?', sub_questions=['Identify the LLM used by the repository and the file or location where it is specified.']
+[2026-10-29 19:31:50] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 2/5: Route] Intent: 'lookup' -> Tool budget: 3, Hint: (none)
+[2026-10-29 19:31:50] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 3/5: Retrieve] Delegating 1 sub-question(s) to RetrievalAgent...
+[2026-10-29 19:31:50] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 3/5: Retrieve] Sub-question (1/1): 'Identify the LLM used by the repository and the file or location where it is specified.'
+[2026-10-29 19:31:50] [INFO   ] [rag_pipeline.retrieval_tools] [TOOL: semantic_code_search] Querying: 'LLM' (repo_id='mini_ai_assistant', candidate_limit=10)
+[2026-10-29 19:32:02] [INFO   ] [rag_pipeline.retrieval_tools] [TOOL: semantic_code_search] Querying: 'language model' (repo_id='mini_ai_assistant', candidate_limit=10)
+[2026-10-29 19:32:03] [INFO   ] [rag_pipeline.retrieval_tools] [TOOL: semantic_code_search] Querying: 'gpt' (repo_id='mini_ai_assistant', candidate_limit=10)
+[2026-10-29 19:32:04] [WARNING] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Step recursion limit hit (3 tool rounds).
+[2026-10-29 19:32:04] [INFO   ] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Executed tool 'semantic_code_search' with args {'query': 'LLM'}
+[2026-10-29 19:32:04] [INFO   ] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Executed tool 'semantic_code_search' with args {'query': 'language model'}
+[2026-10-29 19:32:04] [INFO   ] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Executed tool 'semantic_code_search' with args {'query': 'gpt'}
+[2026-10-29 19:32:04] [INFO   ] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Executed tool 'read_file_content' with args {'end_line': 55, 'file_path': 'mian.py', 'start_line': 30}
+[2026-10-29 19:32:04] [INFO   ] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Generating final answer from gathered evidence...
+[2026-10-29 19:32:05] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 3/5: Retrieve] Sub-question (1/1) complete: 4 tool calls made (hit limit: True)
+[2026-10-29 19:32:05] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 4/5: Synthesize] Synthesizing answers across 1 sub-question result(s)...
+[2026-10-29 19:32:05] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 5/5: Verify] Verifying draft citations against 4 tool step(s)...
+[2026-10-29 19:32:05] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 5/5: Verify] Running LLM fact-check against evidence...
+[2026-10-29 19:32:06] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 5/5: Verify] LLM fact-check passed.
+[2026-10-29 19:32:06] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 5/5: Verify] All citations and claims verified successfully.
+[2026-10-29 19:32:06] [INFO   ] [rag_pipeline.orchestrator] [RAG] Pipeline finished successfully for query: 'What llm does it use and where?'
+[2026-10-29 19:34:13] [INFO   ] [rag_pipeline.fastapi_server] Starting ingestion for: https://github.com/Shagun1211/AI-Powered-Smart-Contract-Auditor (reindex=True)
+[2026-10-29 19:34:13] [INFO   ] [rag_pipeline.cloning] [INGESTION - STEP 1/4] Resolving repository from URL: https://github.com/Shagun1211/AI-Powered-Smart-Contract-Auditor
+[2026-10-29 19:34:13] [INFO   ] [rag_pipeline.cloning] [INGESTION - STEP 1/4] Cloning 'https://github.com/Shagun1211/AI-Powered-Smart-Contract-Auditor' into 'repos\AI-Powered-Smart-Contract-Auditor'...
+[2026-10-29 19:34:15] [INFO   ] [rag_pipeline.cloning] [INGESTION - STEP 1/4] Repository cloned successfully: repos\AI-Powered-Smart-Contract-Auditor
+[2026-10-29 19:34:15] [INFO   ] [rag_pipeline.vectordb] [INGESTION - STEP 4/4] Qdrant collection 'rag_repo_collection' already exists. Verifying schema...
+[2026-10-29 19:34:15] [INFO   ] [rag_pipeline.fastapi_server] Parsing AST chunks for repos\AI-Powered-Smart-Contract-Auditor ...
+[2026-10-29 19:34:15] [INFO   ] [rag_pipeline.parsing] [INGESTION - STEP 2/4] Parsing and chunking repository at: repos\AI-Powered-Smart-Contract-Auditor
+[2026-10-29 19:34:15] [INFO   ] [rag_pipeline.parsing] [INGESTION - STEP 2/4] Found 7 candidate files to parse.
+[2026-10-29 19:34:15] [INFO   ] [rag_pipeline.parsing] [INGESTION - STEP 2/4] AST Chunking complete: 45 total chunks extracted across 7 files (doc_chunk: 19, function: 18, general: 8)
+[2026-10-29 19:34:15] [INFO   ] [rag_pipeline.fastapi_server] Generating embeddings for 45 chunks ...
+[2026-10-29 19:34:15] [INFO   ] [rag_pipeline.embedding] [INGESTION - STEP 3/4] Generating embeddings for 45 chunks (batch size: 2, repo_id: AI-Powered-Smart-Contract-Auditor)...
+[2026-10-29 19:34:15] [INFO   ] [rag_pipeline.embedding] [INGESTION - STEP 3/4] Embedded 2/45 chunks (4.4%)
+[2026-10-29 19:34:15] [INFO   ] [rag_pipeline.embedding] [INGESTION - STEP 3/4] Embedded 4/45 chunks (8.9%)
+[2026-10-29 19:34:16] [INFO   ] [rag_pipeline.embedding] [INGESTION - STEP 3/4] Embedded 6/45 chunks (13.3%)
+[2026-10-29 19:34:16] [INFO   ] [rag_pipeline.embedding] [INGESTION - STEP 3/4] Embedded 8/45 chunks (17.8%)
+[2026-10-29 19:34:16] [INFO   ] [rag_pipeline.embedding] [INGESTION - STEP 3/4] Embedded 10/45 chunks (22.2%)
+[2026-10-29 19:34:16] [INFO   ] [rag_pipeline.embedding] [INGESTION - STEP 3/4] Embedded 12/45 chunks (26.7%)
+[2026-10-29 19:34:16] [INFO   ] [rag_pipeline.embedding] [INGESTION - STEP 3/4] Embedded 14/45 chunks (31.1%)
+[2026-10-29 19:34:16] [INFO   ] [rag_pipeline.embedding] [INGESTION - STEP 3/4] Embedded 16/45 chunks (35.6%)
+[2026-10-29 19:34:16] [INFO   ] [rag_pipeline.embedding] [INGESTION - STEP 3/4] Embedded 18/45 chunks (40.0%)
+[2026-10-29 19:34:16] [INFO   ] [rag_pipeline.embedding] [INGESTION - STEP 3/4] Embedded 20/45 chunks (44.4%)
+[2026-10-29 19:34:16] [INFO   ] [rag_pipeline.embedding] [INGESTION - STEP 3/4] Embedded 22/45 chunks (48.9%)
+[2026-10-29 19:34:16] [INFO   ] [rag_pipeline.embedding] [INGESTION - STEP 3/4] Embedded 24/45 chunks (53.3%)
+[2026-10-29 19:34:16] [INFO   ] [rag_pipeline.embedding] [INGESTION - STEP 3/4] Embedded 26/45 chunks (57.8%)
+[2026-10-29 19:34:16] [INFO   ] [rag_pipeline.embedding] [INGESTION - STEP 3/4] Embedded 28/45 chunks (62.2%)
+[2026-10-29 19:34:16] [INFO   ] [rag_pipeline.embedding] [INGESTION - STEP 3/4] Embedded 30/45 chunks (66.7%)
+[2026-10-29 19:34:17] [INFO   ] [rag_pipeline.embedding] [INGESTION - STEP 3/4] Embedded 32/45 chunks (71.1%)
+[2026-10-29 19:34:17] [INFO   ] [rag_pipeline.embedding] [INGESTION - STEP 3/4] Embedded 34/45 chunks (75.6%)
+[2026-10-29 19:34:17] [INFO   ] [rag_pipeline.embedding] [INGESTION - STEP 3/4] Embedded 36/45 chunks (80.0%)
+[2026-10-29 19:34:17] [INFO   ] [rag_pipeline.embedding] [INGESTION - STEP 3/4] Embedded 38/45 chunks (84.4%)
+[2026-10-29 19:34:17] [INFO   ] [rag_pipeline.embedding] [INGESTION - STEP 3/4] Embedded 40/45 chunks (88.9%)
+[2026-10-29 19:34:17] [INFO   ] [rag_pipeline.embedding] [INGESTION - STEP 3/4] Embedded 42/45 chunks (93.3%)
+[2026-10-29 19:34:17] [INFO   ] [rag_pipeline.embedding] [INGESTION - STEP 3/4] Embedded 44/45 chunks (97.8%)
+[2026-10-29 19:34:17] [INFO   ] [rag_pipeline.embedding] [INGESTION - STEP 3/4] Embedded 45/45 chunks (100.0%)
+[2026-10-29 19:34:17] [INFO   ] [rag_pipeline.embedding] [INGESTION - STEP 3/4] Embedding complete: 45/45 chunks successfully enriched.
+[2026-10-29 19:34:17] [INFO   ] [rag_pipeline.fastapi_server] Upserting 45 points into Qdrant ...
+[2026-10-29 19:34:17] [INFO   ] [rag_pipeline.vectordb] [INGESTION - STEP 4/4] Upserting 45 points into Qdrant collection 'rag_repo_collection' (batch size: 256)...
+[2026-10-29 19:34:17] [INFO   ] [rag_pipeline.vectordb] [INGESTION - STEP 4/4] Upserted 45/45 points into Qdrant
+[2026-10-29 19:34:17] [INFO   ] [rag_pipeline.vectordb] [INGESTION - STEP 4/4] Done. 45 points successfully stored in 'rag_repo_collection'
+[2026-10-29 19:34:17] [INFO   ] [rag_pipeline.vectordb] [INGESTION - STEP 4/4] No stale points to remove for repo 'AI-Powered-Smart-Contract-Auditor'
+[2026-10-29 19:34:17] [INFO   ] [rag_pipeline.fastapi_server] Indexed 45 chunks for AI-Powered-Smart-Contract-Auditor (0 stale removed)
+[2026-10-29 19:35:34] [INFO   ] [rag_pipeline.fastapi_server] Agentic RAG query: What is this repository about? Which llm does it use and where?
+[2026-10-29 19:35:34] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 1/5: Plan] Received user query: 'What is this repository about? Which llm does it use and where?'
+[2026-10-29 19:35:35] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 1/5: Plan] Classified intent='architecture', standalone_q='What is this repository about? Which LLM does it use and where is it located in the code?', sub_questions=['What is this repository about?', 'Which LLM does it use and where is it located in the code?']
+[2026-10-29 19:35:35] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 2/5: Route] Intent: 'architecture' -> Tool budget: 6, Hint: This is a broad question. Start with list_repo_files, then read the README, main entry point and config files before doing semantic searches.
+[2026-10-29 19:35:35] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 3/5: Retrieve] Delegating 2 sub-question(s) to RetrievalAgent...
+[2026-10-29 19:35:35] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 3/5: Retrieve] Sub-question (1/2): 'What is this repository about?'
+[2026-10-29 19:35:36] [INFO   ] [rag_pipeline.retrieval_tools] [TOOL: list_repo_files] Listing repository files for: C:\Users\Harsh\Desktop\finalyearproject\repos\AI-Powered-Smart-Contract-Auditor
+[2026-10-29 19:35:36] [INFO   ] [rag_pipeline.retrieval_tools] [TOOL: list_repo_files] Found 7 files in repository.
+[2026-10-29 19:35:36] [INFO   ] [rag_pipeline.retrieval_tools] [TOOL: read_file_content] Read 'README.md' lines 1-200 of 247
+[2026-10-29 19:35:37] [INFO   ] [rag_pipeline.retrieval_tools] [TOOL: read_file_content] Read 'main.py' lines 1-86 of 86
+[2026-10-29 19:35:48] [INFO   ] [rag_pipeline.retrieval_tools] [TOOL: read_file_content] Read 'parser.py' lines 1-45 of 45
+[2026-10-29 19:36:11] [INFO   ] [rag_pipeline.retrieval_tools] [TOOL: read_file_content] Read 'llm_analyzer.py' lines 1-165 of 165
+[2026-10-29 19:36:52] [INFO   ] [rag_pipeline.retrieval_tools] [TOOL: read_file_content] Read 'merge_findings.py' lines 1-200 of 282
+[2026-10-29 19:37:32] [WARNING] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Step recursion limit hit (6 tool rounds).
+[2026-10-29 19:37:32] [INFO   ] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Executed tool 'list_repo_files' with args {}
+[2026-10-29 19:37:32] [INFO   ] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Executed tool 'read_file_content' with args {'file_path': 'README.md'}
+[2026-10-29 19:37:32] [INFO   ] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Executed tool 'read_file_content' with args {'end_line': 200, 'file_path': 'main.py', 'start_line': 1}
+[2026-10-29 19:37:32] [INFO   ] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Executed tool 'read_file_content' with args {'end_line': 200, 'file_path': 'parser.py', 'start_line': 1}
+[2026-10-29 19:37:32] [INFO   ] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Executed tool 'read_file_content' with args {'end_line': 200, 'file_path': 'llm_analyzer.py', 'start_line': 1}
+[2026-10-29 19:37:32] [INFO   ] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Executed tool 'read_file_content' with args {'end_line': 200, 'file_path': 'merge_findings.py', 'start_line': 1}
+[2026-10-29 19:37:32] [INFO   ] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Generating final answer from gathered evidence...
+[2026-10-29 19:37:50] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 3/5: Retrieve] Sub-question (1/2) complete: 6 tool calls made (hit limit: True)
+[2026-10-29 19:37:50] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 3/5: Retrieve] Sub-question (2/2): 'Which LLM does it use and where is it located in the code?'
+[2026-10-29 19:38:02] [INFO   ] [rag_pipeline.retrieval_tools] [TOOL: list_repo_files] Listing repository files for: C:\Users\Harsh\Desktop\finalyearproject\repos\AI-Powered-Smart-Contract-Auditor
+[2026-10-29 19:38:02] [INFO   ] [rag_pipeline.retrieval_tools] [TOOL: list_repo_files] Found 7 files in repository.
+[2026-10-29 19:38:11] [INFO   ] [rag_pipeline.retrieval_tools] [TOOL: semantic_code_search] Querying: 'LLM' (repo_id='AI-Powered-Smart-Contract-Auditor', candidate_limit=10)
+[2026-10-29 19:38:28] [INFO   ] [rag_pipeline.retrieval_tools] [TOOL: read_file_content] Read 'llm_analyzer.py' lines 1-165 of 165
+[2026-10-29 19:38:45] [INFO   ] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Executed tool 'list_repo_files' with args {}
+[2026-10-29 19:38:45] [INFO   ] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Executed tool 'semantic_code_search' with args {'query': 'LLM'}
+[2026-10-29 19:38:45] [INFO   ] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Executed tool 'read_file_content' with args {'end_line': 200, 'file_path': 'llm_analyzer.py', 'start_line': 1}
+[2026-10-29 19:38:45] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 3/5: Retrieve] Sub-question (2/2) complete: 3 tool calls made (hit limit: False)
+[2026-10-29 19:38:45] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 4/5: Synthesize] Synthesizing answers across 2 sub-question result(s)...
+[2026-10-29 19:38:45] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 4/5: Synthesize] Merging 2 sub-answers via LLM synthesis...
+[2026-10-29 19:38:46] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 5/5: Verify] Verifying draft citations against 9 tool step(s)...
+[2026-10-29 19:38:46] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 5/5: Verify] Running LLM fact-check against evidence...
+[2026-10-29 19:39:14] [WARNING] [rag_pipeline.orchestrator] [RAG - STEP 5/5: Verify] LLM verifier detected unsupported claims: ['The answer states that the repository uses Groq’s LLaMA model "llama-3.3-70b-versatile" and points to a specific line (line\u202f124) in `llm_analyzer.py` for this information, but the provided source code for `llm_analyzer.py` does not contain any reference to a model name or a `client.chat.completions.create` call. The file only defines the Groq client and the `analyze_with_llm` function, without specifying which model is used.', 'Because the claimed model name cannot be verified from the repository contents, the answer’s claim about which LLM is used and its location in the code is unsupported.']
+[2026-10-29 19:39:14] [WARNING] [rag_pipeline.orchestrator] [RAG - STEP 5/5: Verify] Verification issues found (2 issues). Attempting targeted revision 1/1...
+[2026-10-29 19:39:42] [INFO   ] [rag_pipeline.retrieval_tools] [TOOL: semantic_code_search] Querying: 'README description repository purpose' (repo_id='AI-Powered-Smart-Contract-Auditor', candidate_limit=10)
+[2026-10-29 19:39:56] [INFO   ] [rag_pipeline.retrieval_tools] [TOOL: semantic_code_search] Querying: 'README' (repo_id='AI-Powered-Smart-Contract-Auditor', candidate_limit=10)
+[2026-10-29 19:39:57] [INFO   ] [rag_pipeline.retrieval_tools] [TOOL: semantic_code_search] Querying: 'Groq' (repo_id='AI-Powered-Smart-Contract-Auditor', candidate_limit=10)
+[2026-10-29 19:40:10] [ERROR  ] [rag_pipeline.fastapi_server] Query failed: Error code: 400 - {'error': {'message': "Parsing failed. The model generated output that could not be parsed. Please adjust your prompt. See 'failed_generation' for more details.", 'type': 'invalid_request_error', 'code': 'output_parse_failed', 'failed_generation': 'We need to answer: "What is this repository about? Which LLM does it use and where is it located in the code?" Need evidence for repository purpose and LLM used.\n\nWe have README maybe. Let\'s search for README.'}}
+Traceback (most recent call last):
+  File "C:\Users\Harsh\Desktop\finalyearproject\server.py", line 305, in answer_query
+    result = state.orchestrator.answer(user_query)
+  File "C:\Users\Harsh\Desktop\finalyearproject\agents\orchestrator_agent.py", line 318, in answer
+    r = self.retrieval_agent.ask(plan["standalone_question"], max_steps=budget, hint=note)
+  File "C:\Users\Harsh\Desktop\finalyearproject\agents\retrieval_agent.py", line 222, in ask
+    for state in self.agent.stream(
+                 ~~~~~~~~~~~~~~~~~^
+        {"messages": [HumanMessage(content=content)]},
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        config=run_config,
+        ^^^^^^^^^^^^^^^^^^
+        stream_mode="values",
+        ^^^^^^^^^^^^^^^^^^^^^
+    ):
+    ^
+  File "C:\Users\Harsh\Desktop\finalyearproject\AgenticRag\Lib\site-packages\langgraph\pregel\main.py", line 2967, in stream
+    for _ in runner.tick(
+             ~~~~~~~~~~~^
+        [t for t in loop.tasks.values() if not t.writes],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        schedule_task=loop.accept_push,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ):
+    ^
+  File "C:\Users\Harsh\Desktop\finalyearproject\AgenticRag\Lib\site-packages\langgraph\pregel\_runner.py", line 207, in tick
+    run_with_retry(
+    ~~~~~~~~~~~~~~^
+        t,
+        ^^
+    ...<10 lines>...
+        },
+        ^^
+    )
+    ^
+  File "C:\Users\Harsh\Desktop\finalyearproject\AgenticRag\Lib\site-packages\langgraph\pregel\_retry.py", line 617, in run_with_retry
+    return task.proc.invoke(task.input, config)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Harsh\Desktop\finalyearproject\AgenticRag\Lib\site-packages\langgraph\_internal\_runnable.py", line 684, in invoke
+    input = context.run(step.invoke, input, config, **kwargs)
+  File "C:\Users\Harsh\Desktop\finalyearproject\AgenticRag\Lib\site-packages\langgraph\_internal\_runnable.py", line 426, in invoke
+    ret = self.func(*args, **kwargs)
+  File "C:\Users\Harsh\Desktop\finalyearproject\AgenticRag\Lib\site-packages\langchain\agents\factory.py", line 1447, in model_node
+    model_response = _execute_model_sync(request)
+  File "C:\Users\Harsh\Desktop\finalyearproject\AgenticRag\Lib\site-packages\langchain\agents\factory.py", line 1419, in _execute_model_sync
+    output = model_.invoke(messages)
+  File "C:\Users\Harsh\Desktop\finalyearproject\AgenticRag\Lib\site-packages\langchain_core\runnables\base.py", line 6002, in invoke
+    return self.bound.invoke(
+           ~~~~~~~~~~~~~~~~~^
+        input,
+        ^^^^^^
+        self._merge_configs(config),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        **{**self.kwargs, **kwargs},
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Harsh\Desktop\finalyearproject\AgenticRag\Lib\site-packages\langchain_core\language_models\chat_models.py", line 476, in invoke
+    self.generate_prompt(
+    ~~~~~~~~~~~~~~~~~~~~^
+        [self._convert_input(input)],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    ).generations[0][0],
+    ^
+  File "C:\Users\Harsh\Desktop\finalyearproject\AgenticRag\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1849, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Harsh\Desktop\finalyearproject\AgenticRag\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1656, in generate
+    self._generate_with_cache(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        m,
+        ^^
+    ...<2 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Harsh\Desktop\finalyearproject\AgenticRag\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1994, in _generate_with_cache
+    result = self._generate(
+        messages, stop=stop, run_manager=run_manager, **kwargs
+    )
+  File "C:\Users\Harsh\Desktop\finalyearproject\AgenticRag\Lib\site-packages\langchain_groq\chat_models.py", line 627, in _generate
+    response = self.client.create(messages=message_dicts, **params)
+  File "C:\Users\Harsh\Desktop\finalyearproject\AgenticRag\Lib\site-packages\groq\resources\chat\completions.py", line 461, in create
+    return self._post(
+           ~~~~~~~~~~^
+        "/openai/v1/chat/completions",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<45 lines>...
+        stream_cls=Stream[ChatCompletionChunk],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Harsh\Desktop\finalyearproject\AgenticRag\Lib\site-packages\groq\_base_client.py", line 1242, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Harsh\Desktop\finalyearproject\AgenticRag\Lib\site-packages\groq\_base_client.py", line 1044, in request
+    raise self._make_status_error_from_response(err.response) from None
+groq.BadRequestError: Error code: 400 - {'error': {'message': "Parsing failed. The model generated output that could not be parsed. Please adjust your prompt. See 'failed_generation' for more details.", 'type': 'invalid_request_error', 'code': 'output_parse_failed', 'failed_generation': 'We need to answer: "What is this repository about? Which LLM does it use and where is it located in the code?" Need evidence for repository purpose and LLM used.\n\nWe have README maybe. Let\'s search for README.'}}
+During task with name 'model' and id 'ce2f3e94-f5c5-9b9e-395a-c073ba466e42'
+[2026-10-29 19:41:31] [INFO   ] [rag_pipeline.fastapi_server] Agentic RAG query: what is this repo about?
+[2026-10-29 19:41:31] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 1/5: Plan] Received user query: 'what is this repo about?'
+[2026-10-29 19:41:32] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 1/5: Plan] Classified intent='architecture', standalone_q='What is this repository about?', sub_questions=['What is the overall purpose and main functionality of this repository?']
+[2026-10-29 19:41:32] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 2/5: Route] Intent: 'architecture' -> Tool budget: 6, Hint: This is a broad question. Start with list_repo_files, then read the README, main entry point and config files before doing semantic searches.
+[2026-10-29 19:41:32] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 3/5: Retrieve] Delegating 1 sub-question(s) to RetrievalAgent...
+[2026-10-29 19:41:32] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 3/5: Retrieve] Sub-question (1/1): 'What is the overall purpose and main functionality of this repository?'
+[2026-10-29 19:41:33] [INFO   ] [rag_pipeline.retrieval_tools] [TOOL: list_repo_files] Listing repository files for: C:\Users\Harsh\Desktop\finalyearproject\repos\AI-Powered-Smart-Contract-Auditor
+[2026-10-29 19:41:33] [INFO   ] [rag_pipeline.retrieval_tools] [TOOL: list_repo_files] Found 7 files in repository.
+[2026-10-29 19:41:34] [INFO   ] [rag_pipeline.retrieval_tools] [TOOL: read_file_content] Read 'README.md' lines 1-200 of 247
+[2026-10-29 19:41:35] [INFO   ] [rag_pipeline.retrieval_tools] [TOOL: read_file_content] Read 'main.py' lines 1-86 of 86
+[2026-10-29 19:41:47] [INFO   ] [rag_pipeline.retrieval_tools] [TOOL: read_file_content] Read 'llm_analyzer.py' lines 1-165 of 165
+[2026-10-29 19:42:10] [INFO   ] [rag_pipeline.retrieval_tools] [TOOL: read_file_content] Read 'parser.py' lines 1-45 of 45
+[2026-10-29 19:42:53] [INFO   ] [rag_pipeline.retrieval_tools] [TOOL: read_file_content] Read 'merge_findings.py' lines 1-200 of 282
+[2026-10-29 19:43:42] [WARNING] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Step recursion limit hit (6 tool rounds).
+[2026-10-29 19:43:42] [INFO   ] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Executed tool 'list_repo_files' with args {}
+[2026-10-29 19:43:42] [INFO   ] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Executed tool 'read_file_content' with args {'end_line': 200, 'file_path': 'README.md', 'start_line': 1}
+[2026-10-29 19:43:42] [INFO   ] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Executed tool 'read_file_content' with args {'end_line': 200, 'file_path': 'main.py', 'start_line': 1}
+[2026-10-29 19:43:42] [INFO   ] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Executed tool 'read_file_content' with args {'end_line': 200, 'file_path': 'llm_analyzer.py', 'start_line': 1}
+[2026-10-29 19:43:42] [INFO   ] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Executed tool 'read_file_content' with args {'end_line': 200, 'file_path': 'parser.py', 'start_line': 1}
+[2026-10-29 19:43:42] [INFO   ] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Executed tool 'read_file_content' with args {'end_line': 200, 'file_path': 'merge_findings.py', 'start_line': 1}
+[2026-10-29 19:43:42] [INFO   ] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Executed tool 'read_file_content' with args {'end_line': 300, 'file_path': 'merge_findings.py', 'start_line': 190}
+[2026-10-29 19:43:42] [INFO   ] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Generating final answer from gathered evidence...
+[2026-10-29 19:44:01] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 3/5: Retrieve] Sub-question (1/1) complete: 7 tool calls made (hit limit: True)
+[2026-10-29 19:44:01] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 4/5: Synthesize] Synthesizing answers across 1 sub-question result(s)...
+[2026-10-29 19:44:01] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 5/5: Verify] Verifying draft citations against 7 tool step(s)...
+[2026-10-29 19:44:01] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 5/5: Verify] Running LLM fact-check against evidence...
+[2026-10-29 19:44:30] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 5/5: Verify] LLM fact-check passed.
+[2026-10-29 19:44:30] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 5/5: Verify] All citations and claims verified successfully.
+[2026-10-29 19:44:30] [INFO   ] [rag_pipeline.orchestrator] [RAG] Pipeline finished successfully for query: 'what is this repo about?'
+[2026-10-29 20:44:02] [INFO   ] [rag_pipeline.embedding] [INGESTION - STEP 3/4] Loading embedding model 'jinaai/jina-embeddings-v2-base-code' on device: cuda
+[2026-10-29 20:45:30] [INFO   ] [rag_pipeline.fastapi_server] Agentic RAG query: where does llm is used in this repo?
+[2026-10-29 20:45:30] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 1/5: Plan] Received user query: 'where does llm is used in this repo?'
+[2026-10-29 20:45:31] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 1/5: Plan] Classified intent='lookup', standalone_q='Where is the LLM used in this repository?', sub_questions=['Identify the locations in the codebase where the LLM is utilized.']
+[2026-10-29 20:45:31] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 2/5: Route] Intent: 'lookup' -> Tool budget: 3, Hint: (none)
+[2026-10-29 20:45:31] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 3/5: Retrieve] Delegating 1 sub-question(s) to RetrievalAgent...
+[2026-10-29 20:45:31] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 3/5: Retrieve] Sub-question (1/1): 'Identify the locations in the codebase where the LLM is utilized.'
+[2026-10-29 20:45:32] [INFO   ] [rag_pipeline.retrieval_tools] [TOOL: semantic_code_search] Querying: 'LLM' (repo_id='AI-Powered-Smart-Contract-Auditor', candidate_limit=10)
+[2026-10-29 20:45:42] [INFO   ] [rag_pipeline.retrieval_tools] [TOOL: semantic_code_search] Querying: 'llm' (repo_id='AI-Powered-Smart-Contract-Auditor', candidate_limit=10)
+[2026-10-29 20:45:43] [INFO   ] [rag_pipeline.retrieval_tools] [TOOL: read_file_content] Read 'llm_analyzer.py' lines 1-165 of 165
+[2026-10-29 20:45:53] [WARNING] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Step recursion limit hit (3 tool rounds).
+[2026-10-29 20:45:53] [INFO   ] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Executed tool 'semantic_code_search' with args {'query': 'LLM'}
+[2026-10-29 20:45:53] [INFO   ] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Executed tool 'semantic_code_search' with args {'query': 'llm'}
+[2026-10-29 20:45:53] [INFO   ] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Executed tool 'read_file_content' with args {'end_line': 200, 'file_path': 'llm_analyzer.py', 'start_line': 1}
+[2026-10-29 20:45:53] [INFO   ] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Executed tool 'semantic_code_search' with args {'query': 'Groq'}
+[2026-10-29 20:45:53] [INFO   ] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Generating final answer from gathered evidence...
+[2026-10-29 20:46:05] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 3/5: Retrieve] Sub-question (1/1) complete: 4 tool calls made (hit limit: True)
+[2026-10-29 20:46:05] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 4/5: Synthesize] Synthesizing answers across 1 sub-question result(s)...
+[2026-10-29 20:46:05] [ERROR  ] [rag_pipeline.fastapi_server] Query failed: 'NoneType' object has no attribute 'get'
+Traceback (most recent call last):
+  File "C:\Users\Harsh\Desktop\finalyearproject\server.py", line 309, in answer_query
+    "answer": result.get("answer", ""),
+              ^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'get'
+[2026-10-29 20:47:24] [INFO   ] [rag_pipeline.fastapi_server] Agentic RAG query: where does llm is used in this repo
+[2026-10-29 20:47:24] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 1/5: Plan] Received user query: 'where does llm is used in this repo'
+[2026-10-29 20:47:25] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 1/5: Plan] Classified intent='lookup', standalone_q='Where is the LLM used in this repository?', sub_questions=['Identify the locations in the codebase where the LLM is utilized.']
+[2026-10-29 20:47:25] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 2/5: Route] Intent: 'lookup' -> Tool budget: 3, Hint: (none)
+[2026-10-29 20:47:25] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 3/5: Retrieve] Delegating 1 sub-question(s) to RetrievalAgent...
+[2026-10-29 20:47:25] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 3/5: Retrieve] Sub-question (1/1): 'Identify the locations in the codebase where the LLM is utilized.'
+[2026-10-29 20:47:25] [INFO   ] [rag_pipeline.retrieval_tools] [TOOL: semantic_code_search] Querying: 'LLM' (repo_id='AI-Powered-Smart-Contract-Auditor', candidate_limit=10)
+[2026-10-29 20:47:26] [INFO   ] [rag_pipeline.retrieval_tools] [TOOL: semantic_code_search] Querying: 'llm' (repo_id='AI-Powered-Smart-Contract-Auditor', candidate_limit=10)
+[2026-10-29 20:47:27] [INFO   ] [rag_pipeline.retrieval_tools] [TOOL: read_file_content] Read 'llm_analyzer.py' lines 1-165 of 165
+[2026-10-29 20:47:40] [WARNING] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Step recursion limit hit (3 tool rounds).
+[2026-10-29 20:47:40] [INFO   ] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Executed tool 'semantic_code_search' with args {'query': 'LLM'}
+[2026-10-29 20:47:40] [INFO   ] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Executed tool 'semantic_code_search' with args {'query': 'llm'}
+[2026-10-29 20:47:40] [INFO   ] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Executed tool 'read_file_content' with args {'end_line': 200, 'file_path': 'llm_analyzer.py', 'start_line': 1}
+[2026-10-29 20:47:40] [INFO   ] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Executed tool 'semantic_code_search' with args {'query': 'Groq'}
+[2026-10-29 20:47:40] [INFO   ] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Generating final answer from gathered evidence...
+[2026-10-29 20:47:51] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 3/5: Retrieve] Sub-question (1/1) complete: 4 tool calls made (hit limit: True)
+[2026-10-29 20:47:51] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 4/5: Synthesize] Synthesizing answers across 1 sub-question result(s)...
+[2026-10-29 20:47:51] [ERROR  ] [rag_pipeline.fastapi_server] Query failed: 'NoneType' object has no attribute 'get'
+Traceback (most recent call last):
+  File "C:\Users\Harsh\Desktop\finalyearproject\server.py", line 309, in answer_query
+    "answer": result.get("answer", ""),
+              ^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'get'
+[2026-10-29 20:56:31] [INFO   ] [rag_pipeline.fastapi_server] Agentic RAG query: where does llm is used in this repo
+[2026-10-29 20:56:31] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 1/5: Plan] Received user query: 'where does llm is used in this repo'
+[2026-10-29 20:56:32] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 1/5: Plan] Classified intent='lookup', standalone_q='Where is the LLM used in this repository?', sub_questions=['Identify the locations in the codebase where the LLM is utilized.']
+[2026-10-29 20:56:32] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 2/5: Route] Intent: 'lookup' -> Tool budget: 3, Hint: (none)
+[2026-10-29 20:56:32] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 3/5: Retrieve] Delegating 1 sub-question(s) to RetrievalAgent...
+[2026-10-29 20:56:32] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 3/5: Retrieve] Sub-question (1/1): 'Identify the locations in the codebase where the LLM is utilized.'
+[2026-10-29 20:56:33] [INFO   ] [rag_pipeline.retrieval_tools] [TOOL: semantic_code_search] Querying: 'LLM' (repo_id='AI-Powered-Smart-Contract-Auditor', candidate_limit=10)
+[2026-10-29 20:56:34] [INFO   ] [rag_pipeline.retrieval_tools] [TOOL: semantic_code_search] Querying: 'llm' (repo_id='AI-Powered-Smart-Contract-Auditor', candidate_limit=10)
+[2026-10-29 20:56:35] [INFO   ] [rag_pipeline.retrieval_tools] [TOOL: read_file_content] Read 'llm_analyzer.py' lines 1-165 of 165
+[2026-10-29 20:56:36] [WARNING] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Step recursion limit hit (3 tool rounds).
+[2026-10-29 20:56:36] [INFO   ] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Executed tool 'semantic_code_search' with args {'query': 'LLM'}
+[2026-10-29 20:56:36] [INFO   ] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Executed tool 'semantic_code_search' with args {'query': 'llm'}
+[2026-10-29 20:56:36] [INFO   ] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Executed tool 'read_file_content' with args {'end_line': 200, 'file_path': 'llm_analyzer.py', 'start_line': 1}
+[2026-10-29 20:56:36] [INFO   ] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Executed tool 'semantic_code_search' with args {'query': 'Groq'}
+[2026-10-29 20:56:36] [INFO   ] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Generating final answer from gathered evidence...
+[2026-10-29 20:56:37] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 3/5: Retrieve] Sub-question (1/1) complete: 4 tool calls made (hit limit: True)
+[2026-10-29 20:56:37] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 4/5: Synthesize] Synthesizing answers across 1 sub-question result(s)...
+[2026-10-29 20:56:37] [ERROR  ] [rag_pipeline.fastapi_server] Query failed: 'NoneType' object has no attribute 'get'
+Traceback (most recent call last):
+  File "C:\Users\Harsh\Desktop\finalyearproject\server.py", line 309, in answer_query
+    "answer": result.get("answer", ""),
+              ^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'get'
+[2026-10-29 21:00:18] [INFO   ] [rag_pipeline.fastapi_server] Agentic RAG query: where does llm is used in this repo
+[2026-10-29 21:00:18] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 1/5: Plan] Received user query: 'where does llm is used in this repo'
+[2026-10-29 21:00:19] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 1/5: Plan] Classified intent='lookup', standalone_q='Where is the LLM used in this repository?', sub_questions=['Identify the locations in the codebase where the LLM is utilized.']
+[2026-10-29 21:00:19] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 2/5: Route] Intent: 'lookup' -> Tool budget: 3, Hint: (none)
+[2026-10-29 21:00:19] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 3/5: Retrieve] Delegating 1 sub-question(s) to RetrievalAgent...
+[2026-10-29 21:00:19] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 3/5: Retrieve] Sub-question (1/1): 'Identify the locations in the codebase where the LLM is utilized.'
+[2026-10-29 21:00:19] [INFO   ] [rag_pipeline.retrieval_tools] [TOOL: semantic_code_search] Querying: 'LLM' (repo_id='AI-Powered-Smart-Contract-Auditor', candidate_limit=10)
+[2026-10-29 21:00:21] [INFO   ] [rag_pipeline.retrieval_tools] [TOOL: semantic_code_search] Querying: 'llm' (repo_id='AI-Powered-Smart-Contract-Auditor', candidate_limit=10)
+[2026-10-29 21:00:23] [INFO   ] [rag_pipeline.retrieval_tools] [TOOL: read_file_content] Read 'llm_analyzer.py' lines 1-165 of 165
+[2026-10-29 21:00:35] [WARNING] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Step recursion limit hit (3 tool rounds).
+[2026-10-29 21:00:35] [INFO   ] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Executed tool 'semantic_code_search' with args {'query': 'LLM'}
+[2026-10-29 21:00:35] [INFO   ] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Executed tool 'semantic_code_search' with args {'query': 'llm'}
+[2026-10-29 21:00:35] [INFO   ] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Executed tool 'read_file_content' with args {'end_line': 200, 'file_path': 'llm_analyzer.py', 'start_line': 1}
+[2026-10-29 21:00:35] [INFO   ] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Executed tool 'semantic_code_search' with args {'query': 'Groq'}
+[2026-10-29 21:00:35] [INFO   ] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Generating final answer from gathered evidence...
+[2026-10-29 21:00:49] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 3/5: Retrieve] Sub-question (1/1) complete: 4 tool calls made (hit limit: True)
+[2026-10-29 21:00:49] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 4/5: Synthesize] Synthesizing answers across 1 sub-question result(s)...
+[2026-10-29 21:00:49] [ERROR  ] [rag_pipeline.fastapi_server] Query failed: 'NoneType' object has no attribute 'get'
+Traceback (most recent call last):
+  File "C:\Users\Harsh\Desktop\finalyearproject\server.py", line 309, in answer_query
+    "answer": result.get("answer", ""),
+              ^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'get'
+[2026-10-29 21:03:57] [INFO   ] [rag_pipeline.embedding] [INGESTION - STEP 3/4] Loading embedding model 'jinaai/jina-embeddings-v2-base-code' on device: cuda
+[2026-10-29 21:04:55] [INFO   ] [rag_pipeline.fastapi_server] Agentic RAG query: where does llm is used in this repo
+[2026-10-29 21:04:55] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 1/5: Plan] Received user query: 'where does llm is used in this repo'
+[2026-10-29 21:04:56] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 1/5: Plan] Classified intent='lookup', standalone_q='Where is the LLM used in this repository?', sub_questions=['Identify the locations in the codebase where the LLM is utilized.']
+[2026-10-29 21:04:56] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 2/5: Route] Intent: 'lookup' -> Tool budget: 3, Hint: (none)
+[2026-10-29 21:04:56] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 3/5: Retrieve] Delegating 1 sub-question(s) to RetrievalAgent...
+[2026-10-29 21:04:56] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 3/5: Retrieve] Sub-question (1/1): 'Identify the locations in the codebase where the LLM is utilized.'
+[2026-10-29 21:04:57] [INFO   ] [rag_pipeline.retrieval_tools] [TOOL: semantic_code_search] Querying: 'LLM' (repo_id='AI-Powered-Smart-Contract-Auditor', candidate_limit=10)
+[2026-10-29 21:05:06] [INFO   ] [rag_pipeline.retrieval_tools] [TOOL: semantic_code_search] Querying: 'LLM' (repo_id='AI-Powered-Smart-Contract-Auditor', candidate_limit=10)
+[2026-10-29 21:05:07] [INFO   ] [rag_pipeline.retrieval_tools] [TOOL: semantic_code_search] Querying: 'analyze_with_llm' (repo_id='AI-Powered-Smart-Contract-Auditor', candidate_limit=10)
+[2026-10-29 21:05:08] [WARNING] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Step recursion limit hit (3 tool rounds).
+[2026-10-29 21:05:08] [INFO   ] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Executed tool 'semantic_code_search' with args {'query': 'LLM'}
+[2026-10-29 21:05:08] [INFO   ] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Executed tool 'semantic_code_search' with args {'query': 'LLM'}
+[2026-10-29 21:05:08] [INFO   ] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Executed tool 'semantic_code_search' with args {'query': 'analyze_with_llm'}
+[2026-10-29 21:05:08] [INFO   ] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Executed tool 'semantic_code_search' with args {'query': 'Groq'}
+[2026-10-29 21:05:08] [INFO   ] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Generating final answer from gathered evidence...
+[2026-10-29 21:05:27] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 3/5: Retrieve] Sub-question (1/1) complete: 4 tool calls made (hit limit: True)
+[2026-10-29 21:05:27] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 4/5: Synthesize] Synthesizing answers across 1 sub-question result(s)...
+[2026-10-29 21:05:27] [INFO   ] [rag_pipeline.orchestrator] [RAG] Pipeline finished successfully for query: 'where does llm is used in this repo'
+[2026-10-29 21:07:23] [INFO   ] [rag_pipeline.fastapi_server] Agentic RAG query: where does llm is used in this repo
+[2026-10-29 21:07:23] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 1/5: Plan] Received user query: 'where does llm is used in this repo'
+[2026-10-29 21:07:24] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 1/5: Plan] Classified intent='lookup', standalone_q='Where is the LLM used in this repository?', sub_questions=['Where is the LLM used in this repository?']
+[2026-10-29 21:07:24] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 2/5: Route] Intent: 'lookup' -> Tool budget: 3, Hint: (none)
+[2026-10-29 21:07:24] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 3/5: Retrieve] Delegating 1 sub-question(s) to RetrievalAgent...
+[2026-10-29 21:07:24] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 3/5: Retrieve] Sub-question (1/1): 'Where is the LLM used in this repository?'
+[2026-10-29 21:07:25] [INFO   ] [rag_pipeline.retrieval_tools] [TOOL: semantic_code_search] Querying: 'LLM' (repo_id='AI-Powered-Smart-Contract-Auditor', candidate_limit=10)
+[2026-10-29 21:07:26] [INFO   ] [rag_pipeline.retrieval_tools] [TOOL: read_file_content] Read 'llm_analyzer.py' lines 1-165 of 165
+[2026-10-29 21:07:27] [INFO   ] [rag_pipeline.retrieval_tools] [TOOL: semantic_code_search] Querying: 'analyze_with_llm' (repo_id='AI-Powered-Smart-Contract-Auditor', candidate_limit=10)
+[2026-10-29 21:07:37] [WARNING] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Step recursion limit hit (3 tool rounds).
+[2026-10-29 21:07:37] [INFO   ] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Executed tool 'semantic_code_search' with args {'query': 'LLM'}
+[2026-10-29 21:07:37] [INFO   ] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Executed tool 'read_file_content' with args {'end_line': 200, 'file_path': 'llm_analyzer.py', 'start_line': 1}
+[2026-10-29 21:07:37] [INFO   ] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Executed tool 'semantic_code_search' with args {'query': 'analyze_with_llm'}
+[2026-10-29 21:07:37] [INFO   ] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Executed tool 'semantic_code_search' with args {'query': 'Groq'}
+[2026-10-29 21:07:37] [INFO   ] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Generating final answer from gathered evidence...
+[2026-10-29 21:07:51] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 3/5: Retrieve] Sub-question (1/1) complete: 4 tool calls made (hit limit: True)
+[2026-10-29 21:07:51] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 4/5: Synthesize] Synthesizing answers across 1 sub-question result(s)...
+[2026-10-29 21:07:51] [INFO   ] [rag_pipeline.orchestrator] [RAG] Pipeline finished successfully for query: 'where does llm is used in this repo'
+[2026-10-30 12:02:04] [INFO   ] [rag_pipeline.embedding] [INGESTION - STEP 3/4] Loading embedding model 'jinaai/jina-embeddings-v2-base-code' on device: cuda
+[2026-10-30 12:08:52] [INFO   ] [rag_pipeline.fastapi_server] Agentic RAG query: What is the overall architecture and main entry point of this repository?
+[2026-10-30 12:08:52] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 1/5: Plan] Received user query: 'What is the overall architecture and main entry point of this repository?'
+[2026-10-30 12:08:54] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 1/5: Plan] Classified intent='architecture', standalone_q='What is the overall architecture and main entry point of this repository?', sub_questions=['What is the overall architecture and main entry point of this repository?']
+[2026-10-30 12:08:54] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 2/5: Route] Intent: 'architecture' -> Tool budget: 6, Hint: This is a broad question. Start with list_repo_files, then read the README, main entry point and config files before doing semantic searches.
+[2026-10-30 12:08:54] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 3/5: Retrieve] Delegating 1 sub-question(s) to RetrievalAgent...
+[2026-10-30 12:08:54] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 3/5: Retrieve] Sub-question (1/1): 'What is the overall architecture and main entry point of this repository?'
+[2026-10-30 12:08:55] [INFO   ] [rag_pipeline.retrieval_tools] [TOOL: list_repo_files] Listing repository files for: C:\Users\Harsh\Desktop\finalyearproject\repos\AI-Powered-Smart-Contract-Auditor
+[2026-10-30 12:08:55] [INFO   ] [rag_pipeline.retrieval_tools] [TOOL: list_repo_files] Found 7 files in repository.
+[2026-10-30 12:08:56] [INFO   ] [rag_pipeline.retrieval_tools] [TOOL: read_file_content] Read 'README.md' lines 1-200 of 247
+[2026-10-30 12:08:58] [INFO   ] [rag_pipeline.retrieval_tools] [TOOL: read_file_content] Read 'main.py' lines 1-86 of 86
+[2026-10-30 12:09:06] [INFO   ] [rag_pipeline.retrieval_tools] [TOOL: read_file_content] Read 'index.html' lines 1-200 of 475
+[2026-10-30 12:09:44] [INFO   ] [rag_pipeline.retrieval_tools] [TOOL: read_file_content] Read 'parser.py' lines 1-45 of 45
+[2026-10-30 12:10:19] [INFO   ] [rag_pipeline.retrieval_tools] [TOOL: read_file_content] Read 'llm_analyzer.py' lines 1-165 of 165
+[2026-10-30 12:11:06] [WARNING] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Step recursion limit hit (6 tool rounds).
+[2026-10-30 12:11:06] [INFO   ] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Executed tool 'list_repo_files' with args {}
+[2026-10-30 12:11:06] [INFO   ] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Executed tool 'read_file_content' with args {'end_line': 200, 'file_path': 'README.md', 'start_line': 1}
+[2026-10-30 12:11:06] [INFO   ] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Executed tool 'read_file_content' with args {'end_line': 200, 'file_path': 'main.py', 'start_line': 1}
+[2026-10-30 12:11:06] [INFO   ] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Executed tool 'read_file_content' with args {'end_line': 200, 'file_path': 'index.html', 'start_line': 1}
+[2026-10-30 12:11:06] [INFO   ] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Executed tool 'read_file_content' with args {'end_line': 200, 'file_path': 'parser.py', 'start_line': 1}
+[2026-10-30 12:11:06] [INFO   ] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Executed tool 'read_file_content' with args {'end_line': 200, 'file_path': 'llm_analyzer.py', 'start_line': 1}
+[2026-10-30 12:11:06] [INFO   ] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Generating final answer from gathered evidence...
+[2026-10-30 12:11:08] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 3/5: Retrieve] Sub-question (1/1) complete: 6 tool calls made (hit limit: True)
+[2026-10-30 12:11:08] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 4/5: Synthesize] Synthesizing answers across 1 sub-question result(s)...
+[2026-10-30 12:11:08] [INFO   ] [rag_pipeline.orchestrator] [RAG] Pipeline finished successfully for query: 'What is the overall architecture and main entry point of this repository?'
+[2026-10-30 13:25:26] [INFO   ] [rag_pipeline.fastapi_server] Agentic RAG query: Exlpain this project?
+[2026-10-30 13:25:26] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 1/5: Plan] Received user query: 'Exlpain this project?'
+[2026-10-30 13:25:28] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 1/5: Plan] Classified intent='architecture', standalone_q='Explain this project', sub_questions=['What is the overall purpose, structure, entry points, and main modules of the project?']
+[2026-10-30 13:25:28] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 2/5: Route] Intent: 'architecture' -> Tool budget: 6, Hint: This is a broad question. Start with list_repo_files, then read the README, main entry point and config files before doing semantic searches.
+[2026-10-30 13:25:28] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 3/5: Retrieve] Delegating 1 sub-question(s) to RetrievalAgent...
+[2026-10-30 13:25:28] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 3/5: Retrieve] Sub-question (1/1): 'What is the overall purpose, structure, entry points, and main modules of the project?'
+[2026-10-30 13:25:28] [INFO   ] [rag_pipeline.retrieval_tools] [TOOL: list_repo_files] Listing repository files for: C:\Users\Harsh\Desktop\finalyearproject\repos\mini_ai_assistant
+[2026-10-30 13:25:28] [INFO   ] [rag_pipeline.retrieval_tools] [TOOL: list_repo_files] Found 3 files in repository.
+[2026-10-30 13:25:29] [INFO   ] [rag_pipeline.retrieval_tools] [TOOL: read_file_content] Read 'README.md' lines 1-6 of 6
+[2026-10-30 13:25:30] [INFO   ] [rag_pipeline.retrieval_tools] [TOOL: read_file_content] Read 'mian.py' lines 1-70 of 70
+[2026-10-30 13:25:32] [INFO   ] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Executed tool 'list_repo_files' with args {}
+[2026-10-30 13:25:32] [INFO   ] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Executed tool 'read_file_content' with args {'end_line': 200, 'file_path': 'README.md', 'start_line': 1}
+[2026-10-30 13:25:32] [INFO   ] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Executed tool 'read_file_content' with args {'end_line': 400, 'file_path': 'mian.py', 'start_line': 1}
+[2026-10-30 13:25:32] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 3/5: Retrieve] Sub-question (1/1) complete: 3 tool calls made (hit limit: False)
+[2026-10-30 13:25:32] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 4/5: Synthesize] Synthesizing answers across 1 sub-question result(s)...
+[2026-10-30 13:25:32] [INFO   ] [rag_pipeline.orchestrator] [RAG] Pipeline finished successfully for query: 'Exlpain this project?'
+[2026-10-30 14:20:04] [INFO   ] [rag_pipeline.fastapi_server] Starting ingestion for: https://github.com/Shagun1211/WebDevProjects (reindex=True)
+[2026-10-30 14:20:04] [INFO   ] [rag_pipeline.cloning] [INGESTION - STEP 1/4] Resolving repository from URL: https://github.com/Shagun1211/WebDevProjects
+[2026-10-30 14:20:04] [INFO   ] [rag_pipeline.cloning] [INGESTION - STEP 1/4] Cloning 'https://github.com/Shagun1211/WebDevProjects' into 'repos\WebDevProjects'...
+[2026-10-30 14:20:06] [INFO   ] [rag_pipeline.cloning] [INGESTION - STEP 1/4] Repository cloned successfully: repos\WebDevProjects
+[2026-10-30 14:20:06] [INFO   ] [rag_pipeline.vectordb] [INGESTION - STEP 4/4] Qdrant collection 'rag_repo_collection' already exists. Verifying schema...
+[2026-10-30 14:20:06] [INFO   ] [rag_pipeline.fastapi_server] Parsing AST chunks for repos\WebDevProjects ...
+[2026-10-30 14:20:06] [INFO   ] [rag_pipeline.parsing] [INGESTION - STEP 2/4] Parsing and chunking repository at: repos\WebDevProjects
+[2026-10-30 14:20:06] [INFO   ] [rag_pipeline.parsing] [INGESTION - STEP 2/4] Found 8 candidate files to parse.
+[2026-10-30 14:20:07] [INFO   ] [rag_pipeline.parsing] [INGESTION - STEP 2/4] AST Chunking complete: 16 total chunks extracted across 8 files (doc_chunk: 14, function: 1, general: 1)
+[2026-10-30 14:20:07] [INFO   ] [rag_pipeline.fastapi_server] Generating embeddings for 16 chunks ...
+[2026-10-30 14:20:07] [INFO   ] [rag_pipeline.embedding] [INGESTION - STEP 3/4] Generating embeddings for 16 chunks (batch size: 2, repo_id: WebDevProjects)...
+[2026-10-30 14:20:11] [INFO   ] [rag_pipeline.embedding] [INGESTION - STEP 3/4] Embedded 2/16 chunks (12.5%)
+[2026-10-30 14:20:11] [INFO   ] [rag_pipeline.embedding] [INGESTION - STEP 3/4] Embedded 4/16 chunks (25.0%)
+[2026-10-30 14:20:11] [INFO   ] [rag_pipeline.embedding] [INGESTION - STEP 3/4] Embedded 6/16 chunks (37.5%)
+[2026-10-30 14:20:11] [INFO   ] [rag_pipeline.embedding] [INGESTION - STEP 3/4] Embedded 8/16 chunks (50.0%)
+[2026-10-30 14:20:11] [INFO   ] [rag_pipeline.embedding] [INGESTION - STEP 3/4] Embedded 10/16 chunks (62.5%)
+[2026-10-30 14:20:11] [INFO   ] [rag_pipeline.embedding] [INGESTION - STEP 3/4] Embedded 12/16 chunks (75.0%)
+[2026-10-30 14:20:11] [INFO   ] [rag_pipeline.embedding] [INGESTION - STEP 3/4] Embedded 14/16 chunks (87.5%)
+[2026-10-30 14:20:11] [INFO   ] [rag_pipeline.embedding] [INGESTION - STEP 3/4] Embedded 16/16 chunks (100.0%)
+[2026-10-30 14:20:11] [INFO   ] [rag_pipeline.embedding] [INGESTION - STEP 3/4] Embedding complete: 16/16 chunks successfully enriched.
+[2026-10-30 14:20:11] [INFO   ] [rag_pipeline.fastapi_server] Upserting 16 points into Qdrant ...
+[2026-10-30 14:20:11] [INFO   ] [rag_pipeline.vectordb] [INGESTION - STEP 4/4] Upserting 16 points into Qdrant collection 'rag_repo_collection' (batch size: 256)...
+[2026-10-30 14:20:11] [INFO   ] [rag_pipeline.vectordb] [INGESTION - STEP 4/4] Upserted 16/16 points into Qdrant
+[2026-10-30 14:20:11] [INFO   ] [rag_pipeline.vectordb] [INGESTION - STEP 4/4] Done. 16 points successfully stored in 'rag_repo_collection'
+[2026-10-30 14:20:11] [INFO   ] [rag_pipeline.vectordb] [INGESTION - STEP 4/4] No stale points to remove for repo 'WebDevProjects'
+[2026-10-30 14:20:11] [INFO   ] [rag_pipeline.fastapi_server] Indexed 16 chunks for WebDevProjects (0 stale removed)
+[2026-10-30 14:20:29] [INFO   ] [rag_pipeline.fastapi_server] Agentic RAG query: what is this project about?
+[2026-10-30 14:20:29] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 1/5: Plan] Received user query: 'what is this project about?'
+[2026-10-30 14:20:30] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 1/5: Plan] Classified intent='architecture', standalone_q='What is this project about?', sub_questions=['What is the purpose and overall structure of this project?']
+[2026-10-30 14:20:30] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 2/5: Route] Intent: 'architecture' -> Tool budget: 6, Hint: This is a broad question. Start with list_repo_files, then read the README, main entry point and config files before doing semantic searches.
+[2026-10-30 14:20:30] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 3/5: Retrieve] Delegating 1 sub-question(s) to RetrievalAgent...
+[2026-10-30 14:20:30] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 3/5: Retrieve] Sub-question (1/1): 'What is the purpose and overall structure of this project?'
+[2026-10-30 14:20:31] [INFO   ] [rag_pipeline.retrieval_tools] [TOOL: list_repo_files] Listing repository files for: C:\Users\Harsh\Desktop\finalyearproject\repos\WebDevProjects
+[2026-10-30 14:20:31] [INFO   ] [rag_pipeline.retrieval_tools] [TOOL: list_repo_files] Found 8 files in repository.
+[2026-10-30 14:20:31] [INFO   ] [rag_pipeline.retrieval_tools] [TOOL: read_file_content] Read 'README.md' lines 1-32 of 32
+[2026-10-30 14:20:32] [INFO   ] [rag_pipeline.retrieval_tools] [TOOL: read_file_content] Read 'Landing-Page/index1.html' lines 1-75 of 75
+[2026-10-30 14:20:33] [INFO   ] [rag_pipeline.retrieval_tools] [TOOL: read_file_content] Read 'Portfolio/pf.html' lines 1-60 of 60
+[2026-10-30 14:20:48] [INFO   ] [rag_pipeline.retrieval_tools] [TOOL: read_file_content] Read 'Temperature-Converter/tc.html' lines 1-51 of 51
+[2026-10-30 14:21:15] [INFO   ] [rag_pipeline.retrieval_tools] [TOOL: read_file_content] Read 'Temperature-Converter/index.js' lines 1-28 of 28
+[2026-10-30 14:21:49] [WARNING] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Step recursion limit hit (6 tool rounds).
+[2026-10-30 14:21:49] [INFO   ] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Executed tool 'list_repo_files' with args {}
+[2026-10-30 14:21:49] [INFO   ] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Executed tool 'read_file_content' with args {'end_line': 200, 'file_path': 'README.md', 'start_line': 1}
+[2026-10-30 14:21:49] [INFO   ] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Executed tool 'read_file_content' with args {'end_line': 200, 'file_path': 'Landing-Page/index1.html', 'start_line': 1}
+[2026-10-30 14:21:49] [INFO   ] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Executed tool 'read_file_content' with args {'end_line': 200, 'file_path': 'Portfolio/pf.html', 'start_line': 1}
+[2026-10-30 14:21:49] [INFO   ] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Executed tool 'read_file_content' with args {'end_line': 200, 'file_path': 'Temperature-Converter/tc.html', 'start_line': 1}
+[2026-10-30 14:21:49] [INFO   ] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Executed tool 'read_file_content' with args {'end_line': 200, 'file_path': 'Temperature-Converter/index.js', 'start_line': 1}
+[2026-10-30 14:21:49] [INFO   ] [rag_pipeline.retrieval_agent] [RETRIEVAL AGENT] Generating final answer from gathered evidence...
+[2026-10-30 14:22:00] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 3/5: Retrieve] Sub-question (1/1) complete: 6 tool calls made (hit limit: True)
+[2026-10-30 14:22:00] [INFO   ] [rag_pipeline.orchestrator] [RAG - STEP 4/5: Synthesize] Synthesizing answers across 1 sub-question result(s)...
+[2026-10-30 14:22:00] [INFO   ] [rag_pipeline.orchestrator] [RAG] Pipeline finished successfully for query: 'what is this project about?'

@@ -1,6 +1,5 @@
 # Minimums reflect the APIs the code uses (langchain.agents.create_agent needs 1.x,
-# qdrant query_points needs >=1.10). For fully reproducible installs run
-# `pip freeze > requirements.lock` inside your working venv and commit that too.
+# qdrant query_points needs >=1.10).
 GitPython>=3.1
 
 tree-sitter
@@ -21,3 +20,5 @@ python-dotenv
 pyyaml
 
 streamlit
+fastapi>=0.100.0
+uvicorn>=0.22.0

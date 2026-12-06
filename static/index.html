@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>GitHub Repo Analyzer | Agentic RAG</title>
+    <!-- Google Fonts for modern ChatGPT typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Highlight.js for code formatting in answers -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" id="hljs-theme">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/9.1.2/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app-root" class="app-layout">
+        
+        <!-- SIDEBAR -->
+        <aside id="sidebar" class="sidebar">
+            <!-- Sidebar Header -->
+            <div class="sidebar-header">
+                <button id="btn-new-chat" class="btn-new-chat" title="New Session / Ingest">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    <span>New Ingestion</span>
+                </button>
+                <button id="btn-collapse-sidebar" class="icon-btn" title="Toggle Sidebar">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="9" y1="3" x2="9" y2="21"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Active Repo Info Widget -->
+            <div class="sidebar-section active-repo-card" id="active-repo-card">
+                <div class="section-label">Active Repository</div>
+                <div class="repo-badge-box">
+                    <div class="repo-avatar">📦</div>
+                    <div class="repo-meta">
+                        <span id="sidebar-repo-name" class="repo-title">No repo loaded</span>
+                        <span id="sidebar-vector-badge" class="repo-sub">0 vectors indexed</span>
+                    </div>
+                </div>
+
+                <!-- Existing Repos Dropdown -->
+                <div class="repo-selector-row">
+                    <label for="existing-repos-select" class="tiny-label">Switch Local Repo:</label>
+                    <select id="existing-repos-select" class="sleek-select">
+                        <option value="">-- Select Repo --</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Sidebar Navigation Tabs: Files vs History -->
+            <div class="sidebar-tabs">
+                <button id="tab-btn-history" class="sidebar-tab active" data-tab="history">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                    <span>History</span>
+                </button>
+                <button id="tab-btn-files" class="sidebar-tab" data-tab="files">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+                    <span>Files (<span id="files-count-badge">0</span>)</span>
+                </button>
+            </div>
+
+            <!-- Sidebar Scrollable Content Area -->
+            <div class="sidebar-content-area custom-scrollbar">
+                <!-- Tab Pane 1: Q&A History List -->
+                <div id="pane-history" class="tab-pane active">
+                    <div id="history-list" class="history-list">
+                        <div class="empty-state-text">No questions asked yet in this session.</div>
+                    </div>
+                </div>
+
+                <!-- Tab Pane 2: Repository File Tree -->
+                <div id="pane-files" class="tab-pane">
+                    <div class="file-search-bar">
+                        <input type="text" id="file-search-input" placeholder="Filter files..." class="file-filter-input">
+                    </div>
+                    <div id="repo-files-list" class="repo-files-list">
+                        <div class="empty-state-text">Ingest a repository to view its file tree.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar Footer Controls -->
+            <div class="sidebar-footer">
+                <button id="btn-toggle-logs" class="footer-btn" title="View Pipeline Logs">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+                    <span>Pipeline Logs</span>
+                </button>
+                <button id="btn-theme-toggle" class="footer-btn theme-btn" title="Toggle Theme">
+                    <span id="theme-icon" class="theme-icon">
+                        <!-- Moon icon (dark mode) -->
+                        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                        <!-- Sun icon (light mode) -->
+                        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                    </span>
+                    <span id="theme-text">Dark Mode</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- MAIN VIEWPORT (Fixed 100vh, No Page Scroll) -->
+        <main class="main-viewport">
+            
+            <!-- Top Navbar Bar -->
+            <header class="top-nav">
+                <div class="nav-left">
+                    <button id="btn-open-sidebar" class="icon-btn mobile-only" title="Open Sidebar">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                    </button>
+                    <div class="brand-pill">
+                        <span class="ghost-emoji">👻</span>
+                        <span class="brand-title">Agentic RAG</span>
+                        <span class="brand-badge">Jina Code + Qdrant</span>
+                    </div>
+                </div>
+
+                <div class="nav-center">
+                    <div class="mode-switcher-pill">
+                        <button id="btn-mode-ingest" class="mode-btn active" data-mode="ingest">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 16 12 12 8 16"></polyline><line x1="12" y1="12" x2="12" y2="21"></line><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"></path></svg>
+                            <span>1. Ingest Repo</span>
+                        </button>
+                        <button id="btn-mode-qa" class="mode-btn" data-mode="qa">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                            <span>2. Codebase Q&A</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="nav-right">
+                    <div id="backend-status-pill" class="status-pill status-connecting">
+                        <span class="status-dot"></span>
+                        <span id="backend-status-text">Connecting...</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- CENTRAL CONTENT CONTAINER (Strictly 100% Height - No Page Scroll) -->
+            <div class="center-stage">
+                
+                <!-- ============================================ -->
+                <!-- VIEW 1: REPOSITORY INGESTION (HERO STYLE)   -->
+                <!-- ============================================ -->
+                <section id="view-ingest" class="view-panel active">
+                    <div class="hero-container">
+                        <!-- Hero Heading (Reference image design) -->
+                        <h1 class="hero-heading">What's on the agenda today?</h1>
+                        <p class="hero-subtext">Ingest any GitHub repository to start multi-agent AST code analysis and question answering</p>
+
+                        <!-- ChatGPT Style Pill Input Bar for Ingestion -->
+                        <form id="ingest-form" class="pill-bar-form">
+                            <div class="capsule-input-bar">
+                                <button type="button" class="capsule-icon-btn capsule-plus" id="btn-ingest-paste" title="Paste URL">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                                </button>
+
+                                <input 
+                                    type="text" 
+                                    id="ingest-repo-input" 
+                                    class="capsule-input" 
+                                    placeholder="Enter GitHub repository URL (e.g., https://github.com/pallets/flask)" 
+                                    autocomplete="off"
+                                    required
+                                >
+
+                                <div class="capsule-actions">
+                                    <div class="capsule-chip" id="chip-think-indicator" title="Agentic AST Parsing enabled">
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 4.44-2.04z"></path>
+                                            <path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-4.44-2.04z"></path>
+                                        </svg>
+                                        <span>AST Tree</span>
+                                    </div>
+
+                                    <button type="submit" id="btn-start-ingest" class="capsule-submit-btn" title="Ingest & Index">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Ingestion Options Row -->
+                            <div class="ingest-options-row">
+                                <label class="checkbox-label" title="Generate fresh AST embeddings in Qdrant">
+                                    <input type="checkbox" id="check-reindex" checked>
+                                    <span class="custom-check"></span>
+                                    <span>Re-parse & Re-index Embeddings</span>
+                                </label>
+                                <span class="options-hint">Leave checked for new repos, uncheck if already indexed.</span>
+                            </div>
+                        </form>
+
+                        <!-- Quick suggestion chips -->
+                        <div class="suggestion-chips-container">
+                            <span class="chips-title">Popular Repositories to Try:</span>
+                            <div class="chips-row">
+                                <button class="quick-repo-chip" data-url="https://github.com/pallets/flask">flask</button>
+                                <button class="quick-repo-chip" data-url="https://github.com/tiangolo/fastapi">fastapi</button>
+                                <button class="quick-repo-chip" data-url="https://github.com/encode/uvicorn">uvicorn</button>
+                                <button class="quick-repo-chip" data-url="https://github.com/psf/requests">requests</button>
+                            </div>
+                        </div>
+
+                        <!-- Ingestion Progress Modal / Stepper Card -->
+                        <div id="ingest-stepper-card" class="stepper-card hidden">
+                            <div class="stepper-header">
+                                <div class="stepper-title-row">
+                                    <div class="spinner-ring" id="ingest-spinner"></div>
+                                    <span id="stepper-status-title">Ingestion Pipeline in Progress...</span>
+                                </div>
+                                <span id="stepper-time-badge" class="time-badge">Running</span>
+                            </div>
+
+                            <div class="steps-progress-list">
+                                <div class="step-item" id="step-clone">
+                                    <div class="step-icon">1</div>
+                                    <div class="step-info">
+                                        <div class="step-label">Resolve & Clone Repository</div>
+                                        <div class="step-sub" id="step-clone-sub">Connecting to Git...</div>
+                                    </div>
+                                </div>
+                                <div class="step-item" id="step-chunk">
+                                    <div class="step-icon">2</div>
+                                    <div class="step-info">
+                                        <div class="step-label">Tree-sitter AST Parsing & Chunking</div>
+                                        <div class="step-sub" id="step-chunk-sub">Pending...</div>
+                                    </div>
+                                </div>
+                                <div class="step-item" id="step-embed">
+                                    <div class="step-icon">3</div>
+                                    <div class="step-info">
+                                        <div class="step-label">Generate Code Embeddings (Jina Code)</div>
+                                        <div class="step-sub" id="step-embed-sub">Pending...</div>
+                                    </div>
+                                </div>
+                                <div class="step-item" id="step-qdrant">
+                                    <div class="step-icon">4</div>
+                                    <div class="step-info">
+                                        <div class="step-label">Upsert into Qdrant Vector DB</div>
+                                        <div class="step-sub" id="step-qdrant-sub">Pending...</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- ============================================ -->
+                <!-- VIEW 2: CODEBASE Q&A (CHATGPT STYLE CHAT)    -->
+                <!-- ============================================ -->
+                <section id="view-qa" class="view-panel">
+                    
+                    <!-- Chat Messages Scroll Container (Internal scroll only) -->
+                    <div id="chat-messages-container" class="chat-messages-container custom-scrollbar">
+                        
+                        <!-- Empty QA Prompt Welcome Screen -->
+                        <div id="qa-welcome" class="qa-welcome">
+                            <div class="welcome-icon">💬</div>
+                            <h2 class="welcome-title">Ask anything about <span id="welcome-repo-name" class="highlight-text">the repository</span></h2>
+                            <p class="welcome-desc">The Agentic RAG pipeline will plan, retrieve with re-ranking, inspect source files, synthesize, and verify citations.</p>
+                            
+                            <div class="suggested-queries-grid">
+                                <button class="suggested-query-card" data-query="What is the overall architecture and main entry point of this repository?">
+                                    <span class="sq-icon">🏛️</span>
+                                    <span class="sq-title">Architecture Overview</span>
+                                    <span class="sq-sub">Main entry points, modules and directory structure</span>
+                                </button>
+                                <button class="suggested-query-card" data-query="Explain how data or request flow is handled across modules.">
+                                    <span class="sq-icon">⚡</span>
+                                    <span class="sq-title">Request & Data Flow</span>
+                                    <span class="sq-sub">Tracing execution path from input to execution</span>
+                                </button>
+                                <button class="suggested-query-card" data-query="Where are configurations, environment variables, and database connections handled?">
+                                    <span class="sq-icon">⚙️</span>
+                                    <span class="sq-title">Config & Database</span>
+                                    <span class="sq-sub">Setup, credentials, and persistent data storage</span>
+                                </button>
+                                <button class="suggested-query-card" data-query="List key helper functions and core utility tools implemented in this codebase.">
+                                    <span class="sq-icon">🛠️</span>
+                                    <span class="sq-title">Key Utilities</span>
+                                    <span class="sq-sub">Important classes, helper routines and abstractions</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Rendered messages will be injected here -->
+                        <div id="chat-stream-list" class="chat-stream-list"></div>
+
+                        <!-- Active Agent Working Card (Appears during query processing) -->
+                        <div id="agent-working-card" class="agent-working-card hidden">
+                            <div class="agent-pulse-icon">
+                                <span class="pulse-ring"></span>
+                                <span class="pulse-dot"></span>
+                            </div>
+                            <div class="agent-status-content">
+                                <div class="agent-headline" id="agent-current-stage">🤖 RAG Agent: Planning query decomposition...</div>
+                                <div class="agent-stages-stepper">
+                                    <span class="mini-step" id="rag-step-1">1. Plan</span>
+                                    <span class="mini-arrow">→</span>
+                                    <span class="mini-step" id="rag-step-2">2. Route</span>
+                                    <span class="mini-arrow">→</span>
+                                    <span class="mini-step" id="rag-step-3">3. Retrieve</span>
+                                    <span class="mini-arrow">→</span>
+                                    <span class="mini-step" id="rag-step-4">4. Synthesize</span>
+                                    <span class="mini-arrow">→</span>
+                                    <span class="mini-step" id="rag-step-5">5. Verify</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="chat-anchor"></div>
+                    </div>
+
+                    <!-- Bottom Fixed Pill Input Bar (ChatGPT Reference Interface) -->
+                    <div class="chat-bottom-dock">
+                        <form id="qa-form" class="pill-bar-form qa-bar-form">
+                            <div class="capsule-input-bar">
+                                <button type="button" class="capsule-icon-btn capsule-plus" id="btn-clear-chat" title="Clear Chat History">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                                </button>
+
+                                <textarea 
+                                    id="qa-query-input" 
+                                    class="capsule-textarea" 
+                                    placeholder="Ask anything about this codebase... (Shift+Enter for newline)" 
+                                    rows="1"
+                                    required
+                                ></textarea>
+
+                                <div class="capsule-actions">
+                                    <div class="capsule-chip" id="chip-think-pill" title="Orchestrator Agent active">
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <circle cx="12" cy="12" r="3"></circle>
+                                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                                        </svg>
+                                        <span>Agentic</span>
+                                    </div>
+
+                                    <!-- Voice / Waveform icon from reference -->
+                                    <button type="button" class="capsule-icon-btn capsule-mic" id="btn-mic-mock" title="Voice Input">
+                                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                                            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                                            <line x1="12" y1="19" x2="12" y2="23"></line>
+                                            <line x1="8" y1="23" x2="16" y2="23"></line>
+                                        </svg>
+                                    </button>
+
+                                    <!-- Glowing Blue Audio/Send button (from reference screenshot) -->
+                                    <button type="submit" id="btn-submit-query" class="capsule-submit-btn blue-pill-btn" title="Submit Question">
+                                        <!-- Audio waveform or arrow icon -->
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                            <line x1="12" y1="19" x2="12" y2="5"></line>
+                                            <polyline points="5 12 12 5 19 12"></polyline>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="chat-disclaimer">
+                                Agentic RAG decomposes queries, retrieves code chunks via Qdrant, verifies citations, and inspects files.
+                            </div>
+                        </form>
+                    </div>
+
+                </section>
+
+            </div>
+
+        </main>
+
+        <!-- PIPELINE LOGS MODAL / DRAWER -->
+        <div id="logs-modal" class="modal-overlay hidden">
+            <div class="modal-card">
+                <div class="modal-header">
+                    <div class="modal-title-row">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+                        <span>Live Pipeline Console Logs</span>
+                    </div>
+                    <div class="modal-actions">
+                        <button id="btn-refresh-logs" class="icon-btn" title="Refresh Logs">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+                        </button>
+                        <button id="btn-close-logs" class="icon-btn" title="Close">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="modal-body custom-scrollbar">
+                    <pre id="logs-pre-content" class="logs-console-pre">Loading pipeline logs...</pre>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Application Logic -->
+    <script src="app.js"></script>
+</body>
+</html>

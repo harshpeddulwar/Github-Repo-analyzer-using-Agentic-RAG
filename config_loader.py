@@ -33,7 +33,7 @@ DEFAULTS: Dict[str, Any] = {
         "max_context_tokens": 3000,
     },
     "orchestrator": {
-        "enable_planner": True,
+        "enable_planner": False,
         "enable_verifier": True,   # LLM verifier. The deterministic citation check always runs.
         "max_subquestions": 3,
         "max_revisions": 1,        # HARD cap on revise->verify rounds. Never loops beyond this.

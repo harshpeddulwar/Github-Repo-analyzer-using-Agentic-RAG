@@ -1,6 +1,6 @@
 # GitHub Repository Analyzer
 
-A Streamlit app that indexes a GitHub repository and lets you ask questions about its code. It parses source files into code chunks, creates embeddings, stores them in Qdrant, and uses retrieval agents to answer questions with repository context.
+An app that indexes a GitHub repository and lets you ask questions about its code. It parses source files into code chunks, creates embeddings, stores them in Qdrant, and uses retrieval agents to answer questions with repository context.
 
 ## Features
 
@@ -14,7 +14,7 @@ A Streamlit app that indexes a GitHub repository and lets you ask questions abou
 ## Requirements
 
 - Python 3.10 or newer
-- A Groq API key for the configured LLM provider
+- API key for the configured LLM provider
 - Qdrant, either as a local server or embedded storage
 
 The embedding model is downloaded when first used. PyTorch and sentence-transformers can require substantial disk space and memory.
@@ -62,7 +62,14 @@ From the project root, start Streamlit:
 streamlit run app.py
 ```
 
-Open the local URL printed by Streamlit. Enter a GitHub repository URL and select **Ingest & Index**. Once ingestion completes, enter a question about the active repository and select **Ask Agent**.
+Or run the lightweight HTML/CSS/JS web interface:
+
+```bash
+python server.py
+```
+Then open `http://127.0.0.1:8000` in your web browser.
+
+Open the local URL printed by Streamlit or the server. Enter a GitHub repository URL and select **Ingest & Index**. Once ingestion completes, enter a question about the active repository and select **Ask Agent**.
 
 The app also supports switching to repositories already cloned under `repos/`. Clone and embedding operations require network access. GitHub authentication may be needed for private repositories.
 
@@ -83,6 +90,8 @@ The configured vector size must match the embedding model's output dimension. If
 
 ```text
 app.py                  Streamlit user interface and ingestion flow
+server.py               FastAPI backend server for the web interface
+static/                 Single-page interactive HTML, CSS, and JS web application
 config.yaml             Runtime settings
 config_loader.py        Defaults and YAML configuration loader
 agents/                 Orchestrator and retrieval agents

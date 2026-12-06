@@ -3,5 +3,5 @@ qdrant_storage/
 AgenticRag/
 __pycache__/
 
-
+logs/
 .env

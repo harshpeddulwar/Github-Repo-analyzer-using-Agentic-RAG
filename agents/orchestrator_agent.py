@@ -10,13 +10,7 @@ Pipeline (plain Python, NOT a graph with cycles, so it cannot loop forever):
     3. DELEGATE  RetrievalAgent runs once per sub-question (sequentially, to be
                  kind to API rate limits).
     4. SYNTHESIZE merge sub-answers (skipped when there is one sub-question).
-    5. VERIFY    (a) deterministic citation check -- files exist, line numbers
-                 are in range, the cited lines were really retrieved;
-                 (b) optional LLM fact-check against the evidence.
-                 If problems are found, ONE targeted revision is attempted
-                 (`max_revisions`, a counter checked in code). If it still has
-                 problems, the answer is returned with a visible caveat instead
-                 of retrying -- verification can never block or loop.
+    
 """
 import os
 import re
@@ -77,23 +71,7 @@ PARTIAL ANSWERS:
 {parts}
 """
 
-VERIFIER_PROMPT = """You are a fair fact-checker for answers about a code repository.
 
-QUESTION: {question}
-
-ANSWER:
-{answer}
-
-EVIDENCE (code the assistant actually retrieved):
-{evidence}
-
-Return ONLY JSON: {{"supported": true|false, "problems": ["..."]}}
-
-Set supported=false ONLY if a MATERIAL claim in the answer is contradicted by the evidence or has
-no basis in it (e.g. an invented function, wrong behavior). Do NOT fail an answer for being
-incomplete, for style, for general programming knowledge, or when it honestly says information
-is missing. When unsure, set supported=true.
-"""
 
 OFF_TOPIC_PROMPT = (
     "You are an assistant that answers questions about a specific GitHub repository that the "
@@ -292,54 +270,71 @@ class OrchestratorAgent:
         logger.info("[RAG - STEP 4/5: Synthesize] Synthesizing answers across %d sub-question result(s)...", len(sub_results))
         draft = self._synthesize(plan["standalone_question"], sub_results)
 
-        # 5. VERIFY (+ at most `max_revisions` targeted revisions)
-        repo_files, line_counts = self._repo_index()
-        revisions = 0
-        issues: List[str] = []
-        logger.info("[RAG - STEP 5/5: Verify] Verifying draft citations against %d tool step(s)...", len(all_steps))
-
-        for attempt in range(self.max_revisions + 1):
-            issues = self._verify(plan["standalone_question"], draft, all_steps, repo_files, line_counts)
-            if not issues or attempt >= self.max_revisions:
-                break
-            revisions += 1
-            logger.warning(
-                "[RAG - STEP 5/5: Verify] Verification issues found (%d issues). Attempting targeted revision %d/%d...",
-                len(issues),
-                revisions,
-                self.max_revisions,
-            )
-            note = (
-                "Your previous draft had these problems:\n- " + "\n- ".join(issues) +
-                f"\n\nPrevious draft:\n{draft[:1500]}\n\n"
-                "Fix them: retrieve the missing evidence (read the exact lines) or remove claims you "
-                "cannot support. Only cite lines you have actually seen in tool output."
-            )
-            r = self.retrieval_agent.ask(plan["standalone_question"], max_steps=budget, hint=note)
-            for s in r["steps"]:
-                s["sub_question"] = f"(revision {revisions})"
-            all_steps.extend(r["steps"])
-            draft = r["answer"] or draft
-
+        # 5. VERIFY — Disabled to reduce latency
         final = draft
-        if issues:
-            logger.warning("[RAG - STEP 5/5: Verify] Finished with %d unresolved issue(s). Adding verification notes.", len(issues))
-            final += (
-                "\n\n> ⚠️ **Verification notes** - could not be fully confirmed against the retrieved code:\n"
-                + "\n".join(f"> - {i}" for i in issues)
-            )
-        else:
-            logger.info("[RAG - STEP 5/5: Verify] All citations and claims verified successfully.")
 
-        verification = {
-            "passed": not issues,
-            "revisions": revisions,
-            "issues": issues,
-            "llm_verifier": self.enable_verifier,
-        }
-        self._remember(plan["standalone_question"], draft)
-        logger.info("[RAG] Pipeline finished successfully for query: '%s'", query)
-        return self._result(final, all_steps, plan, verification, sub_results)
+        self._remember(plan["standalone_question"], final)
+
+        logger.info(
+            "[RAG] Pipeline finished successfully for query: '%s'", query
+        )
+
+        return self._result(
+            final,
+            all_steps,
+            plan,
+            {"passed": True, "skipped": "verification_disabled"},
+            sub_results,
+        )
+
+        # # 5. VERIFY (+ at most `max_revisions` targeted revisions)
+        # repo_files, line_counts = self._repo_index()
+        # revisions = 0
+        # issues: List[str] = []
+        # logger.info("[RAG - STEP 5/5: Verify] Verifying draft citations against %d tool step(s)...", len(all_steps))
+
+        # for attempt in range(self.max_revisions + 1):
+        #     issues = self._verify(plan["standalone_question"], draft, all_steps, repo_files, line_counts)
+        #     if not issues or attempt >= self.max_revisions:
+        #         break
+        #     revisions += 1
+        #     logger.warning(
+        #         "[RAG - STEP 5/5: Verify] Verification issues found (%d issues). Attempting targeted revision %d/%d...",
+        #         len(issues),
+        #         revisions,
+        #         self.max_revisions,
+        #     )
+        #     note = (
+        #         "Your previous draft had these problems:\n- " + "\n- ".join(issues) +
+        #         f"\n\nPrevious draft:\n{draft[:1500]}\n\n"
+        #         "Fix them: retrieve the missing evidence (read the exact lines) or remove claims you "
+        #         "cannot support. Only cite lines you have actually seen in tool output."
+        #     )
+        #     r = self.retrieval_agent.ask(plan["standalone_question"], max_steps=budget, hint=note)
+        #     for s in r["steps"]:
+        #         s["sub_question"] = f"(revision {revisions})"
+        #     all_steps.extend(r["steps"])
+        #     draft = r["answer"] or draft
+
+        # final = draft
+        # if issues:
+        #     logger.warning("[RAG - STEP 5/5: Verify] Finished with %d unresolved issue(s). Adding verification notes.", len(issues))
+        #     final += (
+        #         "\n\n> ⚠️ **Verification notes** - could not be fully confirmed against the retrieved code:\n"
+        #         + "\n".join(f"> - {i}" for i in issues)
+        #     )
+        # else:
+        #     logger.info("[RAG - STEP 5/5: Verify] All citations and claims verified successfully.")
+
+        # verification = {
+        #     "passed": not issues,
+        #     "revisions": revisions,
+        #     "issues": issues,
+        #     "llm_verifier": self.enable_verifier,
+        # }
+        # self._remember(plan["standalone_question"], draft)
+        # logger.info("[RAG] Pipeline finished successfully for query: '%s'", query)
+        # return self._result(final, all_steps, plan, verification, sub_results)
 
     # ------------------------------------------------------------------
     # Stage implementations
@@ -398,41 +393,41 @@ class OrchestratorAgent:
         merged = self._llm_text(SYNTH_PROMPT.format(question=question, parts=parts))
         return merged or parts
 
-    def _verify(
-        self,
-        question: str,
-        answer: str,
-        steps: List[Dict[str, Any]],
-        repo_files: List[str],
-        line_counts: Dict[str, int],
-    ) -> List[str]:
-        issues: List[str] = []
-        if not steps:
-            issues.append("The answer was produced without retrieving any code from the repository.")
-        citation_issues = check_citations(answer, steps, repo_files, line_counts)
-        issues.extend(citation_issues)
+    # def _verify(
+    #     self,
+    #     question: str,
+    #     answer: str,
+    #     steps: List[Dict[str, Any]],
+    #     repo_files: List[str],
+    #     line_counts: Dict[str, int],
+    # ) -> List[str]:
+    #     issues: List[str] = []
+    #     if not steps:
+    #         issues.append("The answer was produced without retrieving any code from the repository.")
+    #     citation_issues = check_citations(answer, steps, repo_files, line_counts)
+    #     issues.extend(citation_issues)
 
-        if citation_issues:
-            logger.warning("[RAG - STEP 5/5: Verify] Deterministic citation issues: %s", citation_issues)
+    #     if citation_issues:
+    #         logger.warning("[RAG - STEP 5/5: Verify] Deterministic citation issues: %s", citation_issues)
 
-        # LLM fact-check: only when the cheap deterministic checks found nothing,
-        # and it can only *add* issues when it is explicit about a material problem.
-        if self.enable_verifier and steps and not issues:
-            logger.info("[RAG - STEP 5/5: Verify] Running LLM fact-check against evidence...")
-            evidence = "\n\n".join(
-                f"[{s.get('tool')}({s.get('args')})]\n{(s.get('result') or '')[:2500]}" for s in steps
-            )[:9000]
-            raw = self._llm_text(
-                VERIFIER_PROMPT.format(question=question, answer=answer[:4000], evidence=evidence)
-            )
-            verdict = extract_json(raw or "")
-            if verdict and verdict.get("supported") is False:
-                probs = verdict.get("problems") or ["A claim in the answer is not supported by the evidence."]
-                logger.warning("[RAG - STEP 5/5: Verify] LLM verifier detected unsupported claims: %s", probs)
-                issues.extend(str(p) for p in probs[:3])
-            else:
-                logger.info("[RAG - STEP 5/5: Verify] LLM fact-check passed.")
-        return issues
+    #     # LLM fact-check: only when the cheap deterministic checks found nothing,
+    #     # and it can only *add* issues when it is explicit about a material problem.
+    #     if self.enable_verifier and steps and not issues:
+    #         logger.info("[RAG - STEP 5/5: Verify] Running LLM fact-check against evidence...")
+    #         evidence = "\n\n".join(
+    #             f"[{s.get('tool')}({s.get('args')})]\n{(s.get('result') or '')[:2500]}" for s in steps
+    #         )[:9000]
+    #         raw = self._llm_text(
+    #             VERIFIER_PROMPT.format(question=question, answer=answer[:4000], evidence=evidence)
+    #         )
+    #         verdict = extract_json(raw or "")
+    #         if verdict and verdict.get("supported") is False:
+    #             probs = verdict.get("problems") or ["A claim in the answer is not supported by the evidence."]
+    #             logger.warning("[RAG - STEP 5/5: Verify] LLM verifier detected unsupported claims: %s", probs)
+    #             issues.extend(str(p) for p in probs[:3])
+    #         else:
+    #             logger.info("[RAG - STEP 5/5: Verify] LLM fact-check passed.")
+    #     return issues
 
     # ------------------------------------------------------------------
     # Helpers
@@ -468,7 +463,7 @@ class OrchestratorAgent:
             "answer": answer,
             "evidence": self._format_evidence(steps),
             "plan": plan,
-            "verification": verification,
+            # "verification": verification,
             "sub_results": sub_results,
         }
 
