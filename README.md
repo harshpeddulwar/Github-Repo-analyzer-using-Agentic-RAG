@@ -38,10 +38,10 @@ The embedding model is downloaded when first used. PyTorch and sentence-transfor
    pip install -r requirements.txt
    ```
 
-3. Create a `.env` file in the project root and add your Groq API key:
+3. Create a `.env` file in the project root and add your LLM API key:
 
    ```dotenv
-   GROQ_API_KEY=your_groq_api_key
+   API_KEY=your_api_key
    ```
 
 4. Configure Qdrant in `config.yaml`:
@@ -56,13 +56,7 @@ The embedding model is downloaded when first used. PyTorch and sentence-transfor
 
 ## Run the app
 
-From the project root, start Streamlit:
-
-```bash
-streamlit run app.py
-```
-
-Or run the lightweight HTML/CSS/JS web interface:
+From the project root, start the web interface:
 
 ```bash
 python server.py
@@ -115,7 +109,6 @@ It prompts for a GitHub repository URL and proceeds through cloning, indexing, a
 
 ## Troubleshooting
 
-- **LLM authentication errors:** confirm `GROQ_API_KEY` is set in `.env` and restart Streamlit.
 - **Cannot connect to Qdrant:** start the Qdrant server at `vector_db.url`, or set `vector_db.path` for embedded mode.
 - **Vector dimension mismatch:** align `vector_db.vector_size` with the selected embedding model and rebuild/reindex the collection as needed.
 - **Slow first startup:** the embedding model may need to download and load before ingestion can begin.
